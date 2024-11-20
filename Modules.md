@@ -51,3 +51,7 @@ The Container module provides shared containers for global access to application
 - `add_glblvalue_to_container`, `add_singleton_to_container`, `add_transient_to_container` or `add_service_to_container` (for any type of service) — are corresponding functions to add different types of services.
 - There also `..._global_...` (ex. `add_service_to_global_container`) versions for specified functions.
 - There also `..._by_name` (ex. `add_service_to_container_by_name`) versions for specified functions.
+
+## Getting services from a container
+- `get_service_from_global_container`, `get_service_from_container` and `get_service_from_container_by_name` — get specified service.
+- `get_service_from_container_with_args` — get specified service by applying arguments for initial callback function.
