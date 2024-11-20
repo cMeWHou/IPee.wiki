@@ -75,3 +75,24 @@ The Events module provides a common event system for managing subscriptions and 
 - `notify` — notifies all subscribers of the specified event in the specified context by passing them the specified arguments.  
 `global_notify` — notifies all subscribers of the specified event in the global context by passing them the specified arguments.
 - `prepare_event_name` — generates the event name from the passed parameters.
+
+
+# Threadpool module
+The threadpool module is an implementation of a shared thread pool. It allows you to create and manage threads to perform tasks in parallel. The module provides functions for creating new tasks, running them in a thread from a pool, waiting for a task to complete, and managing task completion. You can also configure the pool size and set the behavior when completing tasks: automatically releasing resources after completion or manually managing the release.
+
+## Initializing and releasing
+- `init_thread_pool` — initializes the thread pool.
+- `destroy_thread_pool` — Destroys the thread pool.
+
+## Control task lifecycle
+- `make_task` — creates a new task.
+- `run_task` — starts a task in a thread from the pool.
+- `start_task` — a combination of `make_task` and `run_task` functions.
+- `await_task` — waits for the task to complete and returns the result.
+
+## Configure task
+- `on_complete` — adds a callback function that will be called upon completion of the task.
+- `on_final` — adds a callback function that will be called immediately after the task is completed. It is preferable to free up resources.
+- `as_immediate` — specify the task should be completed immediately after completion.
+- `as_manual` — specify the task resources should be released manually.
+
