@@ -49,5 +49,5 @@ The Container module provides shared containers for global access to application
 
 ## Adding singletons, transitive objects, and other types of services
 - `add_glblvalue_to_container`, `add_singleton_to_container`, `add_transient_to_container` or `add_service_to_container` (for any type of service) — are corresponding functions to add different types of services.
-- There also `..._global_...` versions for specified functions.
-- There also `..._by_name` versions for specified functions.
+- There also `..._global_...` (ex. `add_service_to_global_container`) versions for specified functions.
+- There also `..._by_name` (ex. `add_service_to_container_by_name`) versions for specified functions.
