@@ -1,4 +1,3 @@
-# Dictionary module
 The Dictionary module is an implementation of a collection of key-value pairs based on a linked list. It provides a set of functions for creating, adding, deleting, and searching entries in the dictionary, as well as various methods for iterating, filtering, sorting, and transforming data.
 
 ## Creating and deleting a dictionary
