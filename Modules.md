@@ -30,6 +30,7 @@ The Dictionary module is an implementation of a collection of key-value pairs ba
 - `get_head_record_from_dictionary`, `get_tail_record_from_dictionary` — getting the record key according to various criteria.
 - `get_record_from_dictionary_by_index` — getting the record by index.
 - `get_index_from_dictionary_by_key` — getting the index of the record by the specified key.
+- `get_index_from_dictionary_by_ref_record` — getting the index of the record by the specified record address.
 
 ## Iteration and data processing
 - `iterate_over_dictionary`, `iterate_over_dictionary_keys`, `iterate_over_dictionary_values`, `iterate_over_dictionary_records` — functions for iterating over records, keys, values or all dictionary data using custom callbacks.
@@ -40,9 +41,15 @@ The Dictionary module is an implementation of a collection of key-value pairs ba
 # Container module
 The Container module provides shared containers for global access to application services
 
+## Configure module
+- `set_max_service_count` — limit of services.
+- `set_max_transient_service_count` — limit of instances for transient service.
+
 ## Initializing and releasing the container
 - `init_container` — creating a new container.
 - `release_container`, `release_container_by_name` and `release_all_containers` — freeing the resources of the container and all its services.
+- `get_container` — get container with specified name.  
+`get_all_containers` — get all containers.
 
 ## Adding singletons, transitive objects, and other types of services
 - `add_glblvalue_to_container`, `add_singleton_to_container`, `add_transient_to_container` or `add_service_to_container` (for any type of service) — are corresponding functions to add different types of services.
@@ -79,6 +86,9 @@ The Events module provides a common event system for managing subscriptions and 
 
 # Threadpool module
 The threadpool module is an implementation of a shared thread pool. It allows you to create and manage threads to perform tasks in parallel. The module provides functions for creating new tasks, running them in a thread from a pool, waiting for a task to complete, and managing task completion. You can also configure the pool size and set the behavior when completing tasks: automatically releasing resources after completion or manually managing the release.
+
+## Configure module
+- `set_threadpool_size` — size of thread pool. (use before `init_thread_pool`)
 
 ## Initializing and releasing
 - `init_thread_pool` — initializes the thread pool.
