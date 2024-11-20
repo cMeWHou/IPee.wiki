@@ -1,12 +1,12 @@
 # Dictionary module
 The Dictionary module is an implementation of a collection of key-value pairs based on a linked list. It provides a set of functions for creating, adding, deleting, and searching entries in the dictionary, as well as various methods for iterating, filtering, sorting, and transforming data.
 
-## Creating and deleting a dictionary:
+## Creating and deleting a dictionary
 - `create_dictionary` — creating a new empty dictionary.  
 `create_dictionary_with_metadata` — creating a new empty dictionary with metadata.
 - `delete_dictionary` — deletes the dictionary and all its entries.
 
-## Adding and updating entries:
+## Adding and updating entries
 - `add_record_to_dictionary` — adding a new entry to the dictionary by key.  
 `add_record_to_dictionary_with_metadata` — adding a new entry to the dictionary by key with metadata.
 - `add_record_to_dictionary_by_index` — adding a new entry to the dictionary by index.  
@@ -16,15 +16,15 @@ The Dictionary module is an implementation of a collection of key-value pairs ba
 - `update_record_in_dictionary` — updating the record value by key.
 - `update_record_in_dictionary_by_index` — updating the record value by index.
 
-## Deleting entries:
+## Deleting entries
 - `remove_record_from_dictionary` — deleting an entry from the dictionary by key.
 - `remove_record_from_dictionary_by_index` — deleting an entry by index.
 
-## Searching and getting values:
+## Searching and getting values
 - `contains_value_in_dictionary` — checking for the presence of value in the dictionary.
 - `get_value_from_dictionary`, `get_head_value_from_dictionary`, `get_tail_value_from_dictionary`, `get_next_value_from_dictionary` and `get_prev_value_from_dictionary` — getting the record value according to various criteria.
 
-## Getting keys and records:
+## Getting keys and records
 - `contains_key_in_dictionary` - checking for the presence of key in the dictionary.
 - `get_head_key_from_dictionary`, `get_tail_key_from_dictionary`, `get_next_key_from_dictionary` and `get_prev_key_from_dictionary` — getting the record key according to various criteria.
 - `get_record_from_dictionary` and `get_record_from_dictionary_by_value` — getting the first record by the specified key or value.  
@@ -33,7 +33,7 @@ The Dictionary module is an implementation of a collection of key-value pairs ba
 - `get_record_from_dictionary_by_index` — getting the record by index.
 - `get_index_from_dictionary_by_key` — getting the index of the record by the specified key.
 
-## Iteration and data processing:
+## Iteration and data processing
 - `iterate_over_dictionary`, `iterate_over_dictionary_keys`, `iterate_over_dictionary_values`,
 `iterate_over_dictionary_records` — functions for iterating over records, keys, values or all dictionary data using custom callbacks.
 - `map_dictionary`, `filter_dictionary`, `reduce_dictionary`, `sort_dictionary` are methods for converting, filtering, convolving, and sorting dictionary data, respectively.
