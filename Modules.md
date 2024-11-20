@@ -71,6 +71,7 @@ The Events module provides a common event system for managing subscriptions and 
 - `unsubscribe_from_event` — unsubscribes from all subscribers to a specific event in this context.
 - `unsubscribe_from_context` — unsubscribe from all subscriptions in this context.
 
-## Send notification
-- `notify` — notifies all subscribers of the specified event in the specified context by passing them the specified arguments.
+## Send notification/Misc
+- `notify` — notifies all subscribers of the specified event in the specified context by passing them the specified arguments.  
+`global_notify` — notifies all subscribers of the specified event in the global context by passing them the specified arguments.
 - `prepare_event_name` — generates the event name from the passed parameters.
