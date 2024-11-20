@@ -88,7 +88,7 @@ The Events module provides a common event system for managing subscriptions and 
 The threadpool module is an implementation of a shared thread pool. It allows you to create and manage threads to perform tasks in parallel. The module provides functions for creating new tasks, running them in a thread from a pool, waiting for a task to complete, and managing task completion. You can also configure the pool size and set the behavior when completing tasks: automatically releasing resources after completion or manually managing the release.
 
 ## Configure module
-- `set_threadpool_size` — size of thread pool. (use before `init_thread_pool`)
+- `set_threadpool_size` — size of thread pool (use before `init_thread_pool`).
 
 ## Initializing and releasing
 - `init_thread_pool` — initializes the thread pool.
