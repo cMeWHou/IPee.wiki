@@ -43,6 +43,11 @@ The Dictionary module is an implementation of a collection of key-value pairs ba
 # Container module
 The Container module provides shared containers for global access to application services
 
-## Initializing and releasing the container.
+## Initializing and releasing the container
 - `init_container` — creating a new container.
 - `release_container`, `release_container_by_name` and `release_all_containers` — freeing the resources of the container and all its services.
+
+## Adding singletons, transitive objects, and other types of services
+- `add_glblvalue_to_container`, `add_singleton_to_container`, `add_transient_to_container` or `add_service_to_container` (for any type of service) — are corresponding functions to add different types of services.
+- There also `..._global_...` versions for specified functions.
+- There also `..._by_name` versions for specified functions.
