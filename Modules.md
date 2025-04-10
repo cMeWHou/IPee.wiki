@@ -38,6 +38,21 @@ The Dictionary module is an implementation of a collection of key-value pairs ba
 - There also `..._with_args` versions of specified functions.
 
 
+# Bitmap module
+The threadpool module is an implementation of a shared thread pool. It allows you to create and manage threads to perform tasks in parallel. The module provides functions for creating new tasks, running them in a thread from a pool, waiting for a task to complete, and managing task completion. You can also configure the pool size and set the behavior when completing tasks: automatically releasing resources after completion or manually managing the release.
+
+## Initializing and releasing
+- `init_bitmap` — initializes the bit map.
+- `release_bitmap` — releases the bit map.
+
+## Bitmap operations
+- `get_bit` - gets bit value.
+- `set_bit`, `reset_bit` and `invert_bit` — sets bit to 1, 0 or inverts it.
+- `clear_bitmap`, `fill_bitmap`, `invert_bitmap` — sets ranges of bits to 1, 0 or inverts them.
+- `get_first_free_bit` and `get_last_free_bit`
+- `get_first_busy_bit` and `get_last_busy_bit`
+
+
 # Container module
 The Container module provides shared containers for global access to application services
 
@@ -89,6 +104,8 @@ The threadpool module is an implementation of a shared thread pool. It allows yo
 
 ## Configure module
 - `set_threadpool_size` — size of thread pool (use before `init_thread_pool`).
+- `set_internal_task_counter_limit` — max count of parallel tasks (use before `init_thread_pool`).
+- `set_task_waiting_timeout` — max time for waiting an idle of task.
 
 ## Initializing and releasing
 - `init_thread_pool` — initializes the thread pool.
@@ -97,8 +114,10 @@ The threadpool module is an implementation of a shared thread pool. It allows yo
 ## Control task lifecycle
 - `make_task` — creates a new task.
 - `run_task` — starts a task in a thread from the pool.
+- `run_task_with_args` — starts a task in a thread from the pool by providing special arguments.
 - `start_task` — a combination of `make_task` and `run_task` functions.
 - `await_task` — waits for the task to complete and returns the result.
+- `cancel_task` — interrupts task processing.
 
 ## Configure task
 - `on_complete` — adds a callback function that will be called upon completion of the task.
