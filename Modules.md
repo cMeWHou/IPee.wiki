@@ -38,23 +38,29 @@ The Dictionary module is an implementation of a collection of key-value pairs ba
 - There also `..._with_args` versions of specified functions.
 
 
-# Bitmap module
-The threadpool module is an implementation of a shared thread pool. It allows you to create and manage threads to perform tasks in parallel. The module provides functions for creating new tasks, running them in a thread from a pool, waiting for a task to complete, and managing task completion. You can also configure the pool size and set the behavior when completing tasks: automatically releasing resources after completion or manually managing the release.
+# Bitset module
+The Bitset module is an implementation of a fixed-size set of bits. It provides functions for initializing and releasing a bitset, reading and modifying individual bits, modifying ranges of bits, and searching for the first/last free or busy bit.
 
 ## Initializing and releasing
-- `init_bitmap` — initializes the bit map.
-- `release_bitmap` — releases the bit map.
+- `init_bitset` — initializes the bitset with the specified capacity.
+- `release_bitset` — releases the bitset.
 
-## Bitmap operations
-- `get_bit` - gets bit value.
+## Bitset operations
+- `get_bit` — gets bit value.
 - `set_bit`, `reset_bit` and `invert_bit` — sets bit to 1, 0 or inverts it.
-- `clear_bitmap`, `fill_bitmap`, `invert_bitmap` — sets ranges of bits to 1, 0 or inverts them.
-- `get_first_free_bit` and `get_last_free_bit`
-- `get_first_busy_bit` and `get_last_busy_bit`
+- `clear_bitset`, `fill_bitset`, `invert_bitset` — sets ranges of bits to 0, 1 or inverts them.
+- `get_first_free_bit` and `get_last_free_bit` — search for the first/last unset bit.
+- `get_first_busy_bit` and `get_last_busy_bit` — search for the first/last set bit.
 
 
 # Container module
-The Container module provides shared containers for global access to application services
+The Container module provides shared containers for global access to application services.
+
+## Service lifetimes
+Each service is registered with one of three lifetimes:
+- `singleton` — a single shared instance per container, created lazily on the first request and reused afterwards.
+- `transient` — a new instance is created on every request (the number of retained instances is bounded by `set_max_transient_service_count`).
+- `glblvalue` — a stored global value that is returned as-is.
 
 ## Configure module
 - `set_max_service_count` — limit of services.
@@ -74,6 +80,8 @@ The Container module provides shared containers for global access to application
 ## Getting services from a container
 - `get_service_from_global_container`, `get_service_from_container` and `get_service_from_container_by_name` — get specified service.
 - `get_service_from_container_with_args` — get specified service by applying arguments for initial callback function.
+
+Service resolution is thread-safe. Each container is guarded by a recursive mutex, so a singleton's initial callback may resolve its own dependencies by calling `get_service_from_container` again on the same thread without dead-locking on the already-held lock.
 
 
 # Event module
